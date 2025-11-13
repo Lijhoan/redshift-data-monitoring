@@ -1,0 +1,56 @@
+<!-- Total Records Card -->
+<div class="bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20 rounded-xl p-6 glow-border animate-fade-in">
+  <div class="flex items-start justify-between">
+    <div>
+      <p class="text-sm font-medium text-blue-400 mb-1">Total Records</p>
+      <p class="text-3xl font-bold text-slate-100">
+        {{ "{:,}".format(total_records) }}
+      </p>
+      <p class="text-xs text-slate-500 mt-2">Across all views</p>
+    </div>
+    <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
+      <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- New Records Card -->
+<div class="bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 border border-emerald-500/20 rounded-xl p-6 glow-border animate-fade-in" style="animation-delay: 0.1s;">
+  <div class="flex items-start justify-between">
+    <div>
+      <p class="text-sm font-medium text-emerald-400 mb-1">New Records</p>
+      <p class="text-3xl font-bold text-slate-100">
+        {% if total_new > 0 %}
+          +{{ "{:,}".format(total_new) }}
+        {% else %}
+          {{ total_new }}
+        {% endif %}
+      </p>
+      <p class="text-xs text-slate-500 mt-2">Since last interval</p>
+    </div>
+    <div class="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+      <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- Active Views Card -->
+<div class="bg-gradient-to-br from-purple-500/10 to-purple-600/5 border border-purple-500/20 rounded-xl p-6 glow-border animate-fade-in" style="animation-delay: 0.2s;">
+  <div class="flex items-start justify-between">
+    <div>
+      <p class="text-sm font-medium text-purple-400 mb-1">Active Views</p>
+      <p class="text-3xl font-bold text-slate-100">{{ total_views }}</p>
+      <p class="text-xs text-slate-500 mt-2">Being monitored</p>
+    </div>
+    <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+      <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+      </svg>
+    </div>
+  </div>
+</div>
